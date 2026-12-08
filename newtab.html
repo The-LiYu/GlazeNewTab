@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>新标签页</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/newtab.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="brand" aria-label="Glaze" role="img">Glaze</div>
+
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <span class="search-lead" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <circle cx="10.5" cy="10.5" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <line x1="15.4" y1="15.4" x2="20" y2="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <input id="q" type="text" spellcheck="false" placeholder="搜索 Bing 或输入网址" aria-label="搜索 Bing">
+    </form>
+
+    <section class="shortcuts" id="shortcuts" aria-label="快捷入口"></section>
+  </main>
+
+  <div class="menu" id="tileMenu" hidden>
+    <button type="button" data-act="edit">编辑</button>
+    <button type="button" data-act="remove">移除</button>
+  </div>
+
+  <dialog class="editor" id="editor">
+    <form method="dialog" id="editorForm">
+      <h2 class="editor-title" id="editorTitle">添加快捷方式</h2>
+      <label class="field">
+        <span>名称</span>
+        <input id="editName" type="text" maxlength="24" placeholder="例如 GitHub">
+      </label>
+      <label class="field">
+        <span>网址</span>
+        <input id="editUrl" type="text" spellcheck="false" placeholder="例如 https://github.com">
+      </label>
+      <p class="field-error" id="editError" hidden>网址看起来不完整</p>
+      <div class="editor-actions">
+        <button class="btn-ghost" type="button" id="editCancel">取消</button>
+        <button class="btn-solid" type="submit" id="editSave">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/newtab.js"></script>
+</body>
+</html>
