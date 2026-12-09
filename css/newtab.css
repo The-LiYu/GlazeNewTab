@@ -1,27 +1,16 @@
 :root {
   color-scheme: light dark;
 
-  --bg-base: #e8ebf8;
-  --bg-image:
-    radial-gradient(620px 260px at 50% 17%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 72%),
-    radial-gradient(900px 460px at 50% -12%, rgba(124, 116, 255, 0.34) 0%, rgba(124, 116, 255, 0) 70%),
-    radial-gradient(700px 420px at 44% 18%, rgba(132, 118, 255, 0.3) 0%, rgba(132, 118, 255, 0) 68%),
-    radial-gradient(620px 380px at 63% 32%, rgba(70, 170, 255, 0.24) 0%, rgba(70, 170, 255, 0) 68%),
-    radial-gradient(760px 560px at 6% -12%, rgba(122, 100, 255, 0.62) 0%, rgba(122, 100, 255, 0) 56%),
-    radial-gradient(720px 520px at 96% -6%, rgba(64, 168, 255, 0.5) 0%, rgba(64, 168, 255, 0) 56%),
-    radial-gradient(600px 480px at 88% 90%, rgba(255, 128, 188, 0.34) 0%, rgba(255, 128, 188, 0) 60%),
-    radial-gradient(740px 560px at 14% 106%, rgba(46, 212, 196, 0.46) 0%, rgba(46, 212, 196, 0) 56%),
-    radial-gradient(140% 110% at 50% 42%, rgba(255, 255, 255, 0) 48%, rgba(74, 66, 150, 0.14) 100%),
-    linear-gradient(160deg, #f3f2fd 0%, #eef3fe 46%, #effaf9 100%);
+  --bg-base: #eff1f8;
   --fg: #1f2229;
   --fg-dim: #5d6470;
 
-  --glass: rgba(255, 255, 255, 0.22);
-  --glass-strong: rgba(255, 255, 255, 0.52);
-  --glass-border: rgba(255, 255, 255, 0.68);
-  --glass-ring: rgba(255, 255, 255, 0.92);
-  --chip: rgba(255, 255, 255, 0.26);
-  --tile-hover: rgba(255, 255, 255, 0.26);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-ring: rgba(255, 255, 255, 0.95);
+  --chip: rgba(255, 255, 255, 0.6);
+  --tile-hover: rgba(255, 255, 255, 0.5);
 
   --inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.78);
   --shadow-soft: 0 6px 20px rgba(46, 52, 120, 0.1);
@@ -32,18 +21,11 @@
   --brand-a: #6c5ce7;
   --brand-b: #4facfe;
   --brand-c: #2ee6d6;
-  --noise-opacity: 0.07;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-base: #0d0f14;
-    --bg-image:
-      radial-gradient(900px 640px at 10% -6%, rgba(108, 92, 231, 0.34) 0%, rgba(108, 92, 231, 0) 62%),
-      radial-gradient(820px 600px at 96% 2%, rgba(62, 166, 255, 0.26) 0%, rgba(62, 166, 255, 0) 62%),
-      radial-gradient(680px 560px at 78% 66%, rgba(255, 120, 190, 0.12) 0%, rgba(255, 120, 190, 0) 66%),
-      radial-gradient(900px 700px at 40% 116%, rgba(46, 230, 214, 0.16) 0%, rgba(46, 230, 214, 0) 62%),
-      linear-gradient(180deg, #12141b 0%, #0c0e13 52%, #0f1317 100%);
+    --bg-base: #12141a;
 
     --fg: #eef0f5;
     --fg-dim: #a2a8b4;
@@ -52,15 +34,14 @@
     --glass-strong: rgba(40, 43, 52, 0.72);
     --glass-border: rgba(255, 255, 255, 0.1);
     --glass-ring: rgba(255, 255, 255, 0.16);
-    --chip: rgba(255, 255, 255, 0.08);
-    --tile-hover: rgba(255, 255, 255, 0.08);
+    --chip: rgba(255, 255, 255, 0.12);
+    --tile-hover: rgba(255, 255, 255, 0.12);
 
     --inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.4);
     --shadow-strong: 0 12px 32px rgba(0, 0, 0, 0.52);
     --shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.55);
     --shadow-menu-inset: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    --noise-opacity: 0.06;
   }
 }
 
@@ -75,28 +56,12 @@ body {
 
 body {
   margin: 0;
-  background-color: var(--bg-base);
-  background-image: var(--bg-image);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  background: var(--bg-base);
   color: var(--fg);
   font-family: "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue",
     Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-y: auto;
-}
-
-/* 极淡的颗粒质感，避免大面积渐变显得太空 */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 140px 140px;
 }
 
 .stage {
